@@ -58,56 +58,93 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$prefs['browser'] = ['time_before' => $browser_before, 'active' => $browser_active];
 }
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Settings</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link href="/MediTrack/assets/style.css" rel="stylesheet">
-	<script src="/MediTrack/assets/app.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings - MediTrack</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/MediTrack/assets/style.css" rel="stylesheet">
+    <script src="/MediTrack/assets/app.js" defer></script>
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-light bg-white border-bottom"><div class="container"><a class="navbar-brand" href="/MediTrack/public/dashboard.php">MedReminder</a><div class="d-flex gap-2 align-items-center"><a class="btn btn-outline-secondary btn-sm" href="/MediTrack/public/dashboard.php">Dashboard</a><a class="btn btn-outline-primary btn-sm" href="/MediTrack/public/add_medication.php">Medications</a><a class="btn btn-outline-secondary btn-sm" href="/MediTrack/public/reports.php">Reports</a><a class="btn btn-outline-secondary btn-sm" href="/MediTrack/public/settings.php">Settings</a><a class="btn btn-outline-danger btn-sm" href="/MediTrack/public/logout.php">Logout</a></div></div></nav>
-<div class="container py-4">
-	<div class="layout">
-		<aside class="sidebar">
-			<div class="list-group">
-				<a class="list-group-item" href="/MediTrack/public/dashboard.php">Dashboard</a>
-				<a class="list-group-item" href="/MediTrack/public/add_medication.php">Medications</a>
-				<a class="list-group-item" href="/MediTrack/public/reports.php">Reports</a>
-				<a class="list-group-item active" href="/MediTrack/public/settings.php">Settings</a>
-				<a class="list-group-item" href="/MediTrack/public/logout.php">Logout</a>
-			</div>
-		</aside>
-		<main class="content">
-			<h4 class="mb-3">Notification Preferences</h4>
-			<?php if ($msg): ?><div class="alert alert-success"><?php echo htmlspecialchars($msg); ?></div><?php endif; ?>
-			<form method="post" class="card shadow-sm p-3">
-		<div class="form-check form-switch mb-3">
-			<input class="form-check-input" type="checkbox" id="email_active" name="email_active" <?php echo $prefs['email']['active'] ? 'checked' : ''; ?>>
-			<label class="form-check-label" for="email_active">Email reminders</label>
-		</div>
-		<div class="mb-3">
-			<label class="form-label">Email: minutes before</label>
-			<input type="number" class="form-control" name="email_before" min="0" value="<?php echo (int)$prefs['email']['time_before']; ?>">
-		</div>
-		<hr>
-		<div class="form-check form-switch mb-3">
-			<input class="form-check-input" type="checkbox" id="browser_active" name="browser_active" <?php echo $prefs['browser']['active'] ? 'checked' : ''; ?>>
-			<label class="form-check-label" for="browser_active">Browser notifications</label>
-		</div>
-		<div class="mb-3">
-			<label class="form-label">Browser: minutes before</label>
-			<input type="number" class="form-control" name="browser_before" min="0" value="<?php echo (int)$prefs['browser']['time_before']; ?>">
-		</div>
-				<button class="btn btn-primary" type="submit">Save</button>
-				<a class="btn btn-secondary" href="/MediTrack/public/dashboard.php">Back</a>
-			</form>
-		</main>
-	</div>
-</div>
+    <?php include_once __DIR__ . '/nav.php'; ?>
+    
+    <div class="app-layout">
+        <?php include_once __DIR__ . '/sidebar.php'; ?>
+        
+        <div class="main-wrapper">
+            <div class="container-fluid px-4 py-4">
+                <main class="content">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h3 class="card-title mb-0">Notification Settings</h3>
+                                <a href="/MediTrack/public/dashboard.php" class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                                </a>
+                            </div>
+
+                            <?php if ($msg): ?>
+                                <div class="alert alert-success">
+                                    <i class="bi bi-check-circle"></i> <?php echo htmlspecialchars($msg); ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <form method="post">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="bi bi-envelope"></i> Email Notifications
+                                        </h5>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="email_active" 
+                                                   name="email_active" <?php echo $prefs['email']['active'] ? 'checked' : ''; ?>>
+                                            <label class="form-check-label" for="email_active">Enable email reminders</label>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Reminder time (minutes before)</label>
+                                            <input type="number" class="form-control" name="email_before" min="0" 
+                                                   value="<?php echo (int)$prefs['email']['time_before']; ?>">
+                                            <div class="form-text">How many minutes before the scheduled time to send the reminder</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <i class="bi bi-bell"></i> Browser Notifications
+                                        </h5>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="browser_active" 
+                                                   name="browser_active" <?php echo $prefs['browser']['active'] ? 'checked' : ''; ?>>
+                                            <label class="form-check-label" for="browser_active">Enable browser notifications</label>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Reminder time (minutes before)</label>
+                                            <input type="number" class="form-control" name="browser_before" min="0" 
+                                                   value="<?php echo (int)$prefs['browser']['time_before']; ?>">
+                                            <div class="form-text">How many minutes before the scheduled time to show the notification</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="bi bi-save"></i> Save Changes
+                                    </button>
+                                    <a class="btn btn-outline-secondary" href="/MediTrack/public/dashboard.php">Cancel</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
 

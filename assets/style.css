@@ -54,12 +54,13 @@ body{
 	display:flex;
 	gap:1rem;
 }
-.sidebar{
+/* .sidebar{
 	width:220px;
 	flex:0 0 220px;
 	position:sticky;
 	top:70px;
-}
+} */
+ 
 .sidebar .list-group-item{
 	border:0;
 	border-radius:10px;
@@ -80,3 +81,66 @@ label.form-label{font-weight:600}
 .muted{color:var(--muted)}
 
 
+/* Layout styles */
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar {
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    width: 240px;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid rgba(0,0,0,.1);
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 1020;
+}
+
+.main-wrapper {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.content {
+    padding: 1.5rem;
+}
+
+/* Hide scrollbars but keep functionality */
+.sidebar::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar,
+.table-responsive {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid rgba(0,0,0,.1);
+    }
+    
+    .content {
+        padding: 1rem;
+    }
+}
+
+/* Utility classes */
+.muted {
+    color: #6c757d;
+}

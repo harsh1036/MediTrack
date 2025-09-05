@@ -25,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	<script src="/MediTrack/assets/app.js" defer></script>
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-light bg-white border-bottom"><div class="container"><a class="navbar-brand" href="/MediTrack/public/index.php">MedReminder</a><div class="d-flex gap-2 align-items-center"><a class="btn btn-outline-secondary btn-sm" href="/MediTrack/public/login.php">Login</a><a class="btn btn-primary btn-sm" href="/MediTrack/public/register.php">Register</a></div></div></nav>
 <div class="container py-5">
 	<div class="row justify-content-center">
 		<div class="col-md-4">
