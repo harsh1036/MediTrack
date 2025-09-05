@@ -17,6 +17,21 @@ function redirect(string $path): void {
 	exit();
 }
 
+// Twilio SMS credentials (fill with your actual credentials)
+// Example: get these from your Twilio Console
+$TWILIO_ACCOUNT_SID = getenv('TWILIO_ACCOUNT_SID') ?: '';
+$TWILIO_AUTH_TOKEN = getenv('TWILIO_AUTH_TOKEN') ?: '';
+$TWILIO_FROM_NUMBER = getenv('TWILIO_FROM_NUMBER') ?: '';
+
+// Email configuration
+$EMAIL_SMTP_HOST = getenv('EMAIL_SMTP_HOST') ?: 'smtp.gmail.com';
+$EMAIL_SMTP_PORT = getenv('EMAIL_SMTP_PORT') ?: 587;
+$EMAIL_SMTP_USERNAME = getenv('EMAIL_SMTP_USERNAME') ?: '';
+$EMAIL_SMTP_PASSWORD = getenv('EMAIL_SMTP_PASSWORD') ?: '';
+$EMAIL_FROM_ADDRESS = getenv('EMAIL_FROM_ADDRESS') ?: 'noreply@meditrack.local';
+$EMAIL_FROM_NAME = getenv('EMAIL_FROM_NAME') ?: 'MediTrack Reminder System';
+$EMAIL_SMTP_SECURE = getenv('EMAIL_SMTP_SECURE') ?: 'tls'; // 'tls' or 'ssl'
+
 ?>
 
 

@@ -41,16 +41,49 @@ CREATE TABLE IF NOT EXISTS schedule_logs (
 );
 
 
--- New: Flexible schedules table (can coexist with schedule_logs)
+-- Enhanced schedules table for advanced scheduling
 CREATE TABLE IF NOT EXISTS schedules (
 	schedule_id INT AUTO_INCREMENT PRIMARY KEY,
 	med_id INT NOT NULL,
-	frequency_type ENUM('daily','weekly','specific_days') NOT NULL DEFAULT 'daily',
+	frequency_type ENUM('daily','multiple_daily','weekly','specific_days','custom_interval') NOT NULL DEFAULT 'daily',
 	frequency_value VARCHAR(100) NULL,
 	`time` TIME NOT NULL,
 	quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
+	skip_weekends TINYINT(1) NOT NULL DEFAULT 0,
+	skip_holidays TINYINT(1) NOT NULL DEFAULT 0,
+	interval_days INT NULL,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	FOREIGN KEY (med_id) REFERENCES medications(id) ON DELETE CASCADE
+);
+
+-- Multiple daily doses table
+CREATE TABLE IF NOT EXISTS daily_doses (
+	dose_id INT AUTO_INCREMENT PRIMARY KEY,
+	schedule_id INT NOT NULL,
+	dose_time TIME NOT NULL,
+	dose_quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	FOREIGN KEY (schedule_id) REFERENCES schedules(schedule_id) ON DELETE CASCADE
+);
+
+-- Weekly schedule days table
+CREATE TABLE IF NOT EXISTS weekly_schedule_days (
+	day_id INT AUTO_INCREMENT PRIMARY KEY,
+	schedule_id INT NOT NULL,
+	day_of_week TINYINT NOT NULL COMMENT '0=Sunday, 1=Monday, etc.',
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	FOREIGN KEY (schedule_id) REFERENCES schedules(schedule_id) ON DELETE CASCADE,
+	UNIQUE KEY unique_schedule_day (schedule_id, day_of_week)
+);
+
+-- Holidays table for skip holidays feature
+CREATE TABLE IF NOT EXISTS holidays (
+	holiday_id INT AUTO_INCREMENT PRIMARY KEY,
+	holiday_name VARCHAR(100) NOT NULL,
+	holiday_date DATE NOT NULL,
+	is_recurring TINYINT(1) NOT NULL DEFAULT 0,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	UNIQUE KEY unique_holiday_date (holiday_date)
 );
 
 -- New: Reminders preferences per user

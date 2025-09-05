@@ -17,6 +17,26 @@ body{
 	color:var(--brand) !important;
 }
 
+/* Topbar nav links */
+.topbar{
+	position:sticky;
+	top:0;
+	z-index:100;
+}
+.topbar .topbar-nav .nav-link{
+	color:#374151;
+	font-weight:500;
+	padding:.5rem .75rem;
+	border-radius:8px;
+}
+.topbar .topbar-nav .nav-link:hover{
+	background:#f3f4f6;
+}
+.topbar .topbar-nav .nav-link.active{
+	color:#fff;
+	background:var(--brand);
+}
+
 .btn-primary{
 	background:var(--brand);
 	border-color:var(--brand);
