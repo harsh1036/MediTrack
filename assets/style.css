@@ -1,0 +1,82 @@
+/* MedReminder Theme - lightweight, Bootstrap friendly */
+:root{
+	--brand:#2563eb; /* blue */
+	--brand-600:#1d4ed8;
+	--success-100:#e8f5e9;
+	--muted:#6b7280;
+	--card-radius:14px;
+	--shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+body{
+	background:#f6f8fb;
+}
+
+.navbar-brand{
+	font-weight:700;
+	color:var(--brand) !important;
+}
+
+.btn-primary{
+	background:var(--brand);
+	border-color:var(--brand);
+}
+.btn-primary:hover{background:var(--brand-600);border-color:var(--brand-600)}
+
+.card{
+	border:0;
+	border-radius:var(--card-radius);
+	box-shadow:var(--shadow);
+}
+
+.schedule-list .list-group-item{
+	border:0;
+	border-radius:12px;
+	margin-bottom:.5rem;
+	background:#fff;
+}
+.schedule-list .list-group-item.success{
+	background:var(--success-100);
+}
+
+.page-header{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	margin:1rem 0 1.25rem;
+}
+.page-header h3, .page-header h4{margin:0}
+
+.sidebar-card .list-group-item{border:0}
+
+/* Sidebar */
+.layout{
+	display:flex;
+	gap:1rem;
+}
+.sidebar{
+	width:220px;
+	flex:0 0 220px;
+	position:sticky;
+	top:70px;
+}
+.sidebar .list-group-item{
+	border:0;
+	border-radius:10px;
+	margin-bottom:.4rem;
+}
+.sidebar .list-group-item.active{
+	background:var(--brand);
+	color:#fff;
+}
+.content{
+	flex:1 1 auto;
+}
+
+/* Forms */
+label.form-label{font-weight:600}
+
+/* Utilities */
+.muted{color:var(--muted)}
+
+
