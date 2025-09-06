@@ -33,6 +33,7 @@ function require_login(): void {
 function login_user(array $user): void {
 	$_SESSION['user_id'] = $user['id'];
 	$_SESSION['user_name'] = $user['name'];
+	$_SESSION['user_email'] = $user['email'];
 }
 
 function logout_user(): void {

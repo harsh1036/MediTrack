@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
 	name VARCHAR(100) NOT NULL,
 	email VARCHAR(191) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL,
+	phone VARCHAR(30) NULL,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -90,7 +91,7 @@ CREATE TABLE IF NOT EXISTS holidays (
 CREATE TABLE IF NOT EXISTS reminders (
 	reminder_id INT AUTO_INCREMENT PRIMARY KEY,
 	user_id INT NOT NULL,
-	`type` ENUM('email','browser') NOT NULL,
+	`type` ENUM('email','browser','sms') NOT NULL,
 	time_before INT NOT NULL DEFAULT 15,
 	active TINYINT(1) NOT NULL DEFAULT 1,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

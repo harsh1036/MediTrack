@@ -21,11 +21,11 @@ class EmailService {
         
         $this->smtp_host = $EMAIL_SMTP_HOST;
         $this->smtp_port = $EMAIL_SMTP_PORT;
-        $this->smtp_username = $EMAIL_SMTP_USERNAME;
-        $this->smtp_password = $EMAIL_SMTP_PASSWORD;
-        $this->from_address = $EMAIL_FROM_ADDRESS;
-        $this->from_name = $EMAIL_FROM_NAME;
-        $this->smtp_secure = $EMAIL_SMTP_SECURE;
+        $this->smtp_username = "crmprojectintern@gmail.com";
+        $this->smtp_password = "xfmu pmfz obzc lssb";
+        $this->from_address = "crmprojectintern@gmail.com";
+        $this->from_name = "MediTrack";
+        $this->smtp_secure = "tls";
     }
     
     /**
@@ -53,9 +53,14 @@ class EmailService {
     }
     
     /**
-     * Send email using PHP's mail() function (fallback)
+     * Send email using PHP mail() function with proper headers
      */
     private function sendEmail($to, $subject, $html_body, $text_body) {
+        // Configure PHP mail settings for Gmail
+        ini_set('SMTP', $this->smtp_host);
+        ini_set('smtp_port', $this->smtp_port);
+        ini_set('sendmail_from', $this->from_address);
+        
         // Headers for HTML email
         $headers = [
             'MIME-Version: 1.0',
@@ -77,6 +82,37 @@ class EmailService {
             error_log("Failed to send email to: {$to}");
             return false;
         }
+    }
+    
+    /**
+     * Build email message with proper headers
+     */
+    private function buildEmailMessage($to, $subject, $html_body, $text_body, $boundary) {
+        $message = "To: {$to}\r\n";
+        $message .= "From: {$this->from_name} <{$this->from_address}>\r\n";
+        $message .= "Reply-To: {$this->from_address}\r\n";
+        $message .= "Subject: {$subject}\r\n";
+        $message .= "MIME-Version: 1.0\r\n";
+        $message .= "Content-Type: multipart/alternative; boundary=\"{$boundary}\"\r\n";
+        $message .= "\r\n";
+        
+        // Plain text version
+        $message .= "--{$boundary}\r\n";
+        $message .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        $message .= "Content-Transfer-Encoding: 7bit\r\n";
+        $message .= "\r\n";
+        $message .= $text_body . "\r\n";
+        
+        // HTML version
+        $message .= "--{$boundary}\r\n";
+        $message .= "Content-Type: text/html; charset=UTF-8\r\n";
+        $message .= "Content-Transfer-Encoding: 7bit\r\n";
+        $message .= "\r\n";
+        $message .= $html_body . "\r\n";
+        
+        $message .= "--{$boundary}--\r\n";
+        
+        return $message;
     }
     
     /**

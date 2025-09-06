@@ -1,16 +1,27 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../includes/email_service.php';
+require_once __DIR__ . '/../includes/simple_email.php';
 require_login();
 
 $pdo = get_db();
 $msg = '';
 $error = '';
-$emailService = new EmailService();
+$emailService = new SimpleEmailService();
 
 // Load existing preferences
 $rows = [];
 $userPhone = '';
+
+// First, ensure the phone column exists in users table
+try {
+	$pdo->query('SELECT phone FROM users LIMIT 1');
+} catch (PDOException $e) {
+	if (strpos($e->getMessage(), 'phone') !== false) {
+		$pdo->exec("ALTER TABLE users ADD COLUMN phone VARCHAR(30) NULL");
+	}
+}
+
+// Now load preferences and user phone
 try {
 	$stmt = $pdo->prepare('SELECT `type`, time_before, active FROM reminders WHERE user_id = ?');
 	$stmt->execute([$_SESSION['user_id']]);
@@ -36,16 +47,6 @@ try {
 		$stmt = $pdo->prepare('SELECT `type`, time_before, active FROM reminders WHERE user_id = ?');
 		$stmt->execute([$_SESSION['user_id']]);
 		$rows = $stmt->fetchAll();
-		try {
-			$pdo->query('SELECT phone FROM users LIMIT 1');
-		} catch (PDOException $e2) {
-			if (strpos($e2->getMessage(), 'phone') !== false) {
-				$pdo->exec("ALTER TABLE users ADD COLUMN phone VARCHAR(30) NULL");
-			}
-		}
-		$u = $pdo->prepare('SELECT phone FROM users WHERE id = ?');
-		$u->execute([$_SESSION['user_id']]);
-		$userPhone = (string)($u->fetch()['phone'] ?? '');
 	} else {
 		throw $e;
 	}
@@ -190,6 +191,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 									</svg>
 									Send Test Email
 								</button>
+								<a href="/MediTrack/public/view_emails.php" class="btn btn-outline-secondary btn-sm">
+									<svg width="16" height="16" fill="currentColor" class="me-1">
+										<path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM4.5 7.5a.5.5 0 0 1 0-1h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5z"/>
+									</svg>
+									View Email Log
+								</a>
 							</div>
 						<?php endif; ?>
 					</div>
