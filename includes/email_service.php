@@ -21,9 +21,9 @@ class EmailService {
         
         $this->smtp_host = $EMAIL_SMTP_HOST;
         $this->smtp_port = $EMAIL_SMTP_PORT;
-        $this->smtp_username = "crmprojectintern@gmail.com";
-        $this->smtp_password = "xfmu pmfz obzc lssb";
-        $this->from_address = "crmprojectintern@gmail.com";
+        $this->smtp_username = "email_username";
+        $this->smtp_password = "email_password";
+        $this->from_address = "email_address";
         $this->from_name = "MediTrack";
         $this->smtp_secure = "tls";
     }
