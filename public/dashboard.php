@@ -25,8 +25,8 @@ $stmt = $pdo->prepare('SELECT sl.id as log_id, m.id as med_id, m.medicine_name, 
 	s.time as sched_time, s.frequency_type,
 	dd.dose_time as multiple_dose_time
 	FROM schedule_logs sl
-	JOIN medications m ON m.id = sl.medicine_id
-	LEFT JOIN schedules s ON s.med_id = m.id
+	JOIN medications m ON m.id = sl.medication_id
+	LEFT JOIN schedules s ON s.medication_id = m.id
 	LEFT JOIN daily_doses dd ON dd.schedule_id = s.schedule_id
 	WHERE sl.user_id = ? AND sl.date = ?' . $filters . '
 	ORDER BY COALESCE(dd.dose_time, s.time, "23:59:59"), m.medicine_name');

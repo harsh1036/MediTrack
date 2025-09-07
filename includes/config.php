@@ -2,7 +2,7 @@
 // Database configuration
 // Adjust to your local MySQL settings
 $DB_HOST = 'localhost';
-$DB_NAME = 'meditrack';
+$DB_NAME = 'medi';
 $DB_USER = 'root';
 $DB_PASS = '';
 
@@ -16,6 +16,7 @@ function redirect(string $path): void {
 	header('Location: ' . $path);
 	exit();
 }
+
 
 // Twilio SMS credentials (fill with your actual credentials)
 // Example: get these from your Twilio Console
